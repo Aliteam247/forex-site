@@ -1,1 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RaG Signal</title>
+</head>
+<body>
 
+<h1>RaG Signal</h1>
+<div id="signals"></div>
+
+<script>
+fetch('/.netlify/functions/getSignals')
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById('signals');
+
+    data.forEach(signal => {
+      container.innerHTML += `
+        <div style="border:1px solid #000; margin:10px; padding:10px;">
+          <h3>${signal.pair} - ${signal.type}</h3>
+          <p>Entry: ${signal.entry}</p>
+          <p>SL: ${signal.sl}</p>
+          <p>TP: ${signal.tp}</p>
+        </div>
+      `;
+    });
+  });
+</script>
+
+</body>
+</html>
